@@ -6,7 +6,7 @@ PlainGuard is a set of skills for AI coding assistants. A small script finds ris
 assistant then checks each finding and explains it in words anyone can follow: what could
 happen, and how to fix it.
 
-> **Early version (0.1).** It finds real problems, but it also misses many. See
+> **Early version (0.2).** It finds real problems, but it also misses many. See
 > [how well it works](#how-well-does-it-work) before you rely on it.
 
 ## Skills
@@ -45,8 +45,11 @@ Then ask *"Is this code safe?"* in any language.
 
 - Scans **Python, JavaScript and TypeScript**, plus config files for leaked secrets.
 - Then reviews what scripts cannot see, such as reading another user's data by changing an id.
-- Looks for: hardcoded secrets, code, shell, SQL and template injection, XSS, disabled TLS
-  checks, weak hashes, unsafe deserialization and debug mode left on.
+- Looks for: hardcoded secrets, code, shell, SQL, NoSQL and template injection, XSS, user input in
+  file paths, redirects and server requests, disabled TLS checks, weak hashes and random values,
+  unsafe deserialization and debug mode left on.
+- Follows user input through simple assignments, so `open(path)` is only reported when `path` can
+  come from a request.
 - Checks only what you changed by default, including new files you have not added to git yet.
 - Needs only **Python 3.8+**. Nothing else to install.
 - Also uses [Semgrep](https://semgrep.dev) and [Gitleaks](https://gitleaks.io) if you have them.
@@ -91,13 +94,15 @@ never means "secure".
 
 ## How well does it work?
 
-We ran the scanner alone on [OWASP Benchmark for Python](https://github.com/OWASP-Benchmark/BenchmarkPython),
-1,230 test cases written by others:
+We ran the scanner alone on code written by others:
 
-| | Problems found | Safe cases flagged |
+| | 0.1 | 0.2 |
 |---|---|---|
-| The 5 categories it has rules for | 65% | 31% |
-| All 14 categories | 18% | 7% |
+| [SecurityEval](https://github.com/s2e-lab/SecurityEval), not seen before: problems found, of the kinds it has rules for | 35% | **51%** |
+| [OWASP Benchmark](https://github.com/OWASP-Benchmark/BenchmarkPython): all problems found | 18% | 30% (not neutral) |
+| OWASP Benchmark: safe cases flagged | 7% | 8% |
+
+In five mature projects (about 198,000 lines, including Django) it reports 47 findings.
 
 These are modest numbers. The scanner is only the first step: the assistant then removes false
 alarms and looks for what rules cannot see. That second step worked in two small trials but **has
@@ -122,8 +127,8 @@ açıklamak için geliştirilen açık kaynaklı bir skill setidir. İlk iki ski
 `guard-web` (JavaScript/TypeScript) ve `guard-backend` (Python). Yukarıdaki iki komutla
 kurup "Bu kod güvenli mi?" diye sorun; rapor sizin dilinizde gelir.
 
-Bu erken bir sürüm: gerçek sorunları bulur ama birçoğunu da kaçırır. OWASP'ın Python testinde
-tarayıcı tek başına, kuralı olan 5 türde sorunların %65'ini, bütün türlerde %18'ini buldu.
+Bu erken bir sürüm: gerçek sorunları bulur ama birçoğunu da kaçırır. Daha önce
+görmediği bir Python setinde tarayıcı tek başına, kuralı olan türlerdeki sorunların %51'ini buldu.
 Profesyonel bir güvenlik denetiminin yerini tutmaz.
 
 Python 3.8 ve üzeri dışında bir şey kurmanız gerekmez. Tarama sırasında internete bağlanmaz ve
