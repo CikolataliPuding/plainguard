@@ -23,7 +23,7 @@ programs. 43 of them are of a kind PlainGuard has a rule for.
 The other 78 programs have problems no rule looks for. All of them are vulnerable, so this set says
 nothing about false alarms.
 
-Weakest kinds in 0.2: hardcoded secrets (1 of 6: the passwords are short words), XSS (0 of 4) and weak
+Weakest kinds in 0.2: hardcoded secrets (1 of 6: plain words, `==` comparisons or a name like `key`), XSS (0 of 4) and weak
 random values (0 of 2).
 
 From now on this set has been seen too. The next version needs a new one.
@@ -81,7 +81,7 @@ redirect, its server-side request to a user's address and its database query inj
 finds those three as well. That is expected, not proof: we knew they were there when we wrote the rules.
 
 The two false alarms from 0.1 remain (a shell call in the build file and a fixed development
-snippet). The other seven findings are demo passwords and test keys.
+snippet). The other six findings are demo passwords and test keys.
 
 ## Run it yourself
 
