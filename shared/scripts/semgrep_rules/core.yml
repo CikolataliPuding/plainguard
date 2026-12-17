@@ -1,0 +1,38 @@
+# Own rules, bundled so nothing is downloaded at runtime.
+# Rule ids match builtin_rules.py so duplicate findings merge.
+rules:
+  - id: python.sql-injection
+    languages: [python]
+    severity: ERROR
+    message: SQL query built from variables
+    patterns:
+      - pattern-either:
+          - pattern: $DB.execute($Q + $X, ...)
+          - pattern: $DB.execute($Q % $X, ...)
+          - pattern: $DB.execute($Q.format(...), ...)
+          - pattern: $DB.execute(f"...{$X}...", ...)
+          - pattern: |
+              $SQL = f"...{$X}..."
+              ...
+              $DB.execute($SQL, ...)
+          - pattern: |
+              $SQL = $Q + $X
+              ...
+              $DB.execute($SQL, ...)
+      - pattern-not: $DB.execute("..." + "...", ...)
+  - id: python.shell-injection
+    languages: [python]
+    severity: ERROR
+    message: Shell command built from a variable
+    patterns:
+      - pattern: subprocess.$FN($CMD, ..., shell=True, ...)
+      - pattern-not: subprocess.$FN("...", ..., shell=True, ...)
+  - id: js.sql-injection
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: SQL query built from variables
+    patterns:
+      - pattern-either:
+          - pattern: $DB.query(`...${$X}...`, ...)
+          - pattern: $DB.query($Q + $X, ...)
+      - pattern-not: $DB.query("..." + "...", ...)
