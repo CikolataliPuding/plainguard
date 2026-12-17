@@ -1,4 +1,4 @@
-# External benchmark
+# External benchmarks
 
 Our own fixtures only stop old bugs from coming back: we wrote both the rules and the answers. This
 page measures the scanner on code written by others.
@@ -6,52 +6,88 @@ page measures the scanner on code written by others.
 **These numbers are for the scanner alone, with built-in rules only.** The assistant's review, which
 drops false alarms and finds what rules miss, has not been measured yet.
 
+Measured on 2026-12-17.
+
+## Unseen code: SecurityEval (Python)
+
+The fairest number here. The rules for 0.2 were committed (`9c07c58`) before this set was first
+downloaded, and nothing was changed after seeing the result.
+
+[SecurityEval](https://github.com/s2e-lab/SecurityEval), commit `6f4fb70f78`: 121 short vulnerable
+programs. 43 of them are of a kind PlainGuard has a rule for.
+
+| | 0.1 | 0.2 |
+|---|---|---|
+| Found, of the 43 covered | 15 (35%) | **22 (51%)** |
+
+The other 78 programs have problems no rule looks for. All of them are vulnerable, so this set says
+nothing about false alarms.
+
+Weakest kinds in 0.2: hardcoded secrets (1 of 6: the passwords are short words), XSS (0 of 4) and weak
+random values (0 of 2).
+
+From now on this set has been seen too. The next version needs a new one.
+
+## Noise: mature projects
+
+How many critical, high or medium findings appear in well-kept code? Tests, docs and examples are
+left out. Most of these are probably harmless, but they were not checked one by one.
+
+| Project | Commit | Lines | Findings in 0.1 | Findings in 0.2 |
+|---|---|---|---|---|
+| requests | `76dfda3dbb` | 6,403 | 0 | 0 |
+| flask | `49943b5a94` | 9,268 | 3 | 3 |
+| django | `7045038d1c` | 167,632 | 42 | 44 |
+| express | `43fca52d28` | 2,776 | 0 | 0 |
+| axios | `d0b4227ce7` | 11,628 | 0 | 0 |
+
+Most of Django's are SQL strings inside its own database layer.
+
 ## OWASP Benchmark for Python
 
-- Version 0.1, commit `f1291485808b66e20ddb6b01b10dc71b3df8c8ba`, GPL-3.0 (not copied here)
-- 1,230 small test cases: 452 with a real problem, 778 safe
-- PlainGuard 0.1.0, measured on 2026-12-17. No rule was changed after seeing the results.
+[Version 0.1](https://github.com/OWASP-Benchmark/BenchmarkPython), commit `f1291485808b66e2`: 1,230
+small cases, 452 with a real problem and 778 safe.
 
-| Category | Problems found | Safe cases flagged |
-|---|---|---|
-| Shell injection | 7 of 13 (54%) | 7 of 7 (100%) |
-| Code injection | 20 of 20 (100%) | 33 of 33 (100%) |
-| Unsafe deserialization | 18 of 18 (100%) | 12 of 36 (33%) |
-| Weak hash | 37 of 71 (52%) | 0 of 80 (0%) |
-| SQL injection | 0 of 5 (0%) | 0 of 11 (0%) |
-| **Covered categories** | 82 of 127 (65%) | 52 of 167 (31%) |
-| **Whole benchmark** | 82 of 452 (18%) | 52 of 778 (7%) |
+**The 0.2 column is not neutral.** The 0.1 results showed us that mixed-case SQL and
+`hashlib.new("md5")` were missing, and we fixed both. The other new rules were not adjusted to it.
 
-The scanner has no rule for the other nine categories: path traversal, XSS, redirects, cookies,
-trust boundaries, weak random numbers, LDAP, XPath and XML. They count as missed in the last row.
+| Category | Found in 0.1 | Found in 0.2 | Safe cases flagged in 0.2 |
+|---|---|---|---|
+| Shell injection | 7 of 13 | 7 of 13 | 7 of 7 |
+| Code injection | 20 of 20 | 20 of 20 | 33 of 33 |
+| Unsafe deserialization | 18 of 18 | 18 of 18 | 12 of 36 |
+| Weak hash | 37 of 71 | 71 of 71 | 0 of 80 |
+| SQL injection | 0 of 5 | 5 of 5 | 0 of 11 |
+| Path traversal | no rule | 12 of 65 | 5 of 103 |
+| Redirect | no rule | 4 of 13 | 3 of 21 |
+| Weak random | no rule | 0 of 99 | 0 of 227 |
+| XSS | no rule | 0 of 31 | 0 of 58 |
+| **Whole benchmark** | 82 of 452 (18%) | 137 of 452 (30%) | 60 of 778 (8%) |
 
-### Why it looks like this
+No rule: cookies, trust boundaries, LDAP, XPath and XML.
 
 - **False alarms:** the safe cases call `eval` or a shell on a value that only looks dangerous.
-  Telling them apart means following the value through the code, which patterns cannot do. This is
-  why the skill makes the assistant check every finding before reporting it.
-- **Missed SQL:** the test queries mix upper and lower case (`SELECT username from USERS`). The
-  patterns expect one or the other, to avoid flagging normal English sentences.
-- **Missed hashes:** `hashlib.new("md5")` has no rule.
-
-### Run it yourself
-
-```bash
-git clone https://github.com/OWASP-Benchmark/BenchmarkPython
-python tools/benchmark.py BenchmarkPython
-```
+  Telling them apart needs real data-flow analysis. This is why the skill makes the assistant check
+  every finding before reporting it.
+- **Low path and redirect scores:** PlainGuard follows user input through simple assignments only.
+  Values that pass through lists, dictionaries or helper functions are lost.
+- **Weak random:** the rule only fires when the name suggests a secret, such as `reset_token`.
 
 ## OWASP NodeGoat (JavaScript)
 
-- Commit `c5cb68a7084e4ae7dcc60e6a98768720a81841e8`, Apache-2.0 (not copied here)
-- NodeGoat has no machine-readable answer list, so this is a description, not a score.
+Commit `c5cb68a7084e4ae7`. It has no machine-readable answer list, so this is a description, not a
+score. Version 0.1 found its three `eval` calls on user input and a private key, but missed its open
+redirect, its server-side request to a user's address and its database query injection. Version 0.2
+finds those three as well. That is expected, not proof: we knew they were there when we wrote the rules.
 
-The scanner reported 15 findings. Checked by hand:
+The two false alarms from 0.1 remain (a shell call in the build file and a fixed development
+snippet). The other seven findings are demo passwords and test keys.
 
-- Useful: three `eval` calls on user input in `contributions.js`, and a private key in the repo.
-- False alarms: a shell call in the build file and a fixed development snippet.
-- The other nine are demo passwords, password hashes and test keys: really in the code, but put
-  there on purpose for a training app.
+## Run it yourself
 
-It did not report NodeGoat's open redirect, its server-side request to a user's address (SSRF) or
-its database query injection. There are no rules for those; they are on the assistant's checklist.
+Clone the projects at the commits above, then:
+
+```bash
+python tools/benchmark.py BenchmarkPython
+python tools/benchmark_unseen.py SecurityEval requests flask django express axios
+```
