@@ -66,7 +66,7 @@ RULES: List[Dict[str, Any]] = [
     _rule(PY, "shell-injection", "H", "subprocess with shell=True", r"\bshell\s*=\s*True\b",
           unless=rf"\(\s*{LITERAL}\s*,\s*shell\s*=\s*True"),
     _rule(PY, "sql-injection", "H", "f-string used in SQL query",
-          rf"\b(?:[fF][rR]?|[rR][fF])(?:\"(?!\"\")|')(?=[^\n]{{0,500}}\{{)\s*{_sql('[^\\n]')}"),
+          r"\b(?:[fF][rR]?|[rR][fF])(?:\"(?!\"\")|')(?=[^\n]{0,500}\{)\s*" + _sql(r"[^\n]")),
     _rule(PY, "sql-injection", "H", "f-string used in SQL query",
           r"\b(?:[fF][rR]?|[rR][fF])\"\"\"(?=[^\"]{0,1500}\{)\s*" + _sql('[^"]')),
     _rule(PY, "sql-injection", "H", "SQL built by joining or formatting strings",
