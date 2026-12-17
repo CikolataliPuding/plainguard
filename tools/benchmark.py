@@ -19,6 +19,7 @@ import builtin_rules  # noqa: E402
 RULES = {
     "cmdi": "shell-injection", "codeinj": "code-injection",
     "deserialization": "insecure-deserialization", "hash": "weak-hash", "sqli": "sql-injection",
+    "pathtraver": "path-traversal", "redirect": "open-redirect", "weakrand": "weak-random", "xss": "xss",
 }
 OUTCOMES = {(True, True): "tp", (True, False): "fn", (False, True): "fp", (False, False): "tn"}
 
