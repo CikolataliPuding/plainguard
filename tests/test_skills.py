@@ -3,12 +3,14 @@ import json
 import re
 import subprocess
 import sys
+import zipfile
 from collections import Counter
 from pathlib import Path
 
 import pytest
 
 import builtin_rules
+import build_release
 import normalize
 import sync_shared
 import token_report
@@ -77,6 +79,15 @@ def test_copied_script_runs_on_its_own(skill, tmp_path):
     run = subprocess.run(cmd, stdout=subprocess.PIPE, check=True)
     files = [f["file"] for f in json.loads(run.stdout.decode("utf-8"))["f"] if f["src"]]
     assert files == ["a.py" if langs == "python" else "a.js"]
+
+
+def test_release_archives(tmp_path):
+    built = build_release.build(ROOT, tmp_path)
+    assert len(built) == len(SKILLS) + 1
+    for path, skill in zip(built, SKILLS):
+        names = zipfile.ZipFile(path).namelist()
+        assert f"{skill.name}/SKILL.md" in names and f"{skill.name}/scripts/guard.py" in names
+        assert all(n.startswith(f"{skill.name}/") and "__pycache__" not in n for n in names)
 
 
 def test_eval_prompts_cover_every_skill():

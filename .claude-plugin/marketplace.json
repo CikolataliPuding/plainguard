@@ -1,0 +1,14 @@
+{
+  "name": "plainguard",
+  "description": "Security checks for web and Python code, explained in plain language.",
+  "owner": {
+    "name": "Egemen Korkmaz"
+  },
+  "plugins": [
+    {
+      "name": "plainguard",
+      "source": "./",
+      "description": "Security checks for web and Python code, explained in plain language."
+    }
+  ]
+}

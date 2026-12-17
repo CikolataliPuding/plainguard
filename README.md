@@ -6,8 +6,8 @@ PlainGuard is a set of skills for AI coding assistants. A small script finds ris
 assistant then checks each finding and explains it in words anyone can follow: what could
 happen, and how to fix it.
 
-> **Status: early development.** The first two skills work and can be tried by hand. There is no
-> packaged release yet, and detection rates have not been measured on outside code.
+> **Early version (0.1).** It finds real problems, but it also misses many. See
+> [how well it works](#how-well-does-it-work) before you rely on it.
 
 ## Skills
 
@@ -16,10 +16,24 @@ happen, and how to fix it.
 | `guard-web` | JavaScript and TypeScript: websites, React, Vue, Svelte, Angular, Node servers |
 | `guard-backend` | Python: APIs, Django, Flask, FastAPI, jobs and scripts |
 
-To try one, copy its folder from `skills/` into your assistant's skills folder (for Claude Code:
-`.claude/skills/` in your project), then ask *"Is this code safe?"* in any language.
+## Install
 
-A finding looks like this:
+**Claude Code**
+
+```bash
+claude plugin marketplace add CikolataliPuding/plainguard
+claude plugin install plainguard@plainguard
+```
+
+**claude.ai:** download the `.skill` files from the
+[latest release](https://github.com/CikolataliPuding/plainguard/releases/latest) and upload them
+where you manage skills in the settings.
+
+**By hand:** copy a folder from `skills/` into your assistant's skills folder.
+
+Then ask *"Is this code safe?"* in any language.
+
+## What you get
 
 > **1. Anyone can read your whole database (SQL injection)**
 > 📍 server.js:15
@@ -72,8 +86,22 @@ Anything switched off here is listed in the output, so a project cannot hide pro
 ## Limits
 
 PlainGuard is not a replacement for a professional security review. The built-in checks match
-patterns, so they miss some problems and sometimes flag safe code. Detection rates on an
-external benchmark will be published with v0.1.
+patterns, so they miss some problems and sometimes flag safe code. "No significant issues found"
+never means "secure".
+
+## How well does it work?
+
+We ran the scanner alone on [OWASP Benchmark for Python](https://github.com/OWASP-Benchmark/BenchmarkPython),
+1,230 test cases written by others:
+
+| | Problems found | Safe cases flagged |
+|---|---|---|
+| The 5 categories it has rules for | 65% | 31% |
+| All 14 categories | 18% | 7% |
+
+These are modest numbers. The scanner is only the first step: the assistant then removes false
+alarms and looks for what rules cannot see. That second step worked in two small trials but **has
+not been measured yet**. Details and weak spots: [benchmark.md](tests/evals/benchmark.md).
 
 ## Development
 
@@ -84,15 +112,19 @@ python tools/sync_shared.py    # after editing shared/: copies it into each skil
 python tools/token_report.py   # size of every skill file
 ```
 
-Edit `shared/`, never `skills/*/scripts/`. Those are copies, so that each skill works on its own.
+See [CONTRIBUTING.md](CONTRIBUTING.md) to add a rule or a language, and [SECURITY.md](SECURITY.md)
+to report a problem in PlainGuard itself. Edit `shared/`, never `skills/*/scripts/`. Those are copies, so that each skill works on its own.
 
 ## Türkçe
 
 PlainGuard, kodunuzdaki güvenlik ve kalite sorunlarını bulup **herkesin anlayacağı bir dille**
 açıklamak için geliştirilen açık kaynaklı bir skill setidir. İlk iki skill hazır:
-`guard-web` (JavaScript/TypeScript) ve `guard-backend` (Python). Denemek için klasörünü
-asistanınızın skill klasörüne kopyalayıp "Bu kod güvenli mi?" diye sorun; rapor sizin dilinizde
-gelir. Henüz paketlenmiş bir sürüm yok.
+`guard-web` (JavaScript/TypeScript) ve `guard-backend` (Python). Yukarıdaki iki komutla
+kurup "Bu kod güvenli mi?" diye sorun; rapor sizin dilinizde gelir.
+
+Bu erken bir sürüm: gerçek sorunları bulur ama birçoğunu da kaçırır. OWASP'ın Python testinde
+tarayıcı tek başına, kuralı olan 5 türde sorunların %65'ini, bütün türlerde %18'ini buldu.
+Profesyonel bir güvenlik denetiminin yerini tutmaz.
 
 Python 3.8 ve üzeri dışında bir şey kurmanız gerekmez. Tarama sırasında internete bağlanmaz ve
 dosyalarınızı değiştirmez.

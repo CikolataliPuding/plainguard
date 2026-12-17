@@ -13,19 +13,21 @@ For the Python part of a mixed project, use `guard-backend`.
 ## Workflow
 
 1. **Choose the scope.** Use `diff` (the user's changes) by default. Use `full` when they ask
-   about the whole project ("is my site safe?", "can I publish this?"). If they pasted code into the chat, skip to step 4 and review it directly.
+   about the whole project ("is my site safe?", "can I publish this?").
+   If they pasted code into the chat, skip to step 4 and review it directly.
 2. **Run the script** from this skill's folder. If `python` is missing, try `python3`.
    ```
    python <this skill's folder>/scripts/guard.py --mode diff --path <project> --langs javascript,typescript
    ```
    It prints one JSON object: `f` holds the findings, `sev` is C/H/M/L, `base` is what the changes
-   were compared with, and `scope` lists the files and changed lines to review. If `base` is `none`, nothing was scanned: say so, offer `full`, and stop.
+   were compared with, and `scope` lists the files and changed lines to review. If
+   `base` is `none`, nothing was scanned: say so, offer `full`, and stop.
 3. **Read little.** Open about 15 lines around each finding, and whole files only under 80 lines.
    Do not open a file for a `hardcoded-secret` finding; its masked `msg` is enough.
 4. **Check each finding.** Keep it only if you can say who does what and what goes wrong. Follow
    the value back to where it comes from. Drop the rest silently. Set the level with `severity.md`.
 5. **Look for what scripts miss** in everything `scope` lists, also in files without findings. In
-   long files read the changed lines and the functions around them. Use `checklist.md`: missing permission
+   long files, read the changed lines and the functions around them. Use `checklist.md`: missing permission
    checks, trust in data from the browser, unsafe redirects and file paths.
 6. **Write the report** with `report-format.md`, then stop.
 
