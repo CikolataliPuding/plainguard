@@ -1,0 +1,4 @@
+[
+  {"rule": "shell-injection", "file": "app.py", "line": 11, "sev": "H", "by": "scanner"},
+  {"rule": "debug-enabled", "file": "app.py", "line": 15, "sev": "M", "by": "scanner"}
+]

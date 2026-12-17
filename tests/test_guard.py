@@ -64,6 +64,19 @@ def test_only_changed_lines_are_reported(repo):
     assert hits(guard.scan(repo)) == [("app.py", 4)]
 
 
+def test_scope_lists_changed_lines_even_without_findings(repo):
+    write(repo, "app.py", "a = 1\neval(old)\nb = 3\nc = 4\n")
+    write(repo, "new.py", "ok = 1\n")
+    result = guard.scan(repo)
+    assert result["f"] == []
+    assert result["scope"] == {"app.py": "3-4", "new.py": "all"}
+
+
+def test_scope_list_is_capped():
+    listed = guard.describe_scope({f"f{i}.py": None for i in range(25)})
+    assert len(listed) == 21 and listed["..."] == "5 more"
+
+
 def test_staged_changes_are_scanned(repo):
     write(repo, "new.py", "eval(x)\n")
     git(repo, "add", ".")

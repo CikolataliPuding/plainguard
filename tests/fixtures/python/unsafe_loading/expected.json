@@ -1,0 +1,5 @@
+[
+  {"rule": "insecure-deserialization", "file": "loader.py", "line": 8, "sev": "H", "by": "scanner"},
+  {"rule": "insecure-deserialization", "file": "loader.py", "line": 12, "sev": "H", "by": "scanner"},
+  {"rule": "tls-verify-disabled", "file": "loader.py", "line": 16, "sev": "H", "by": "scanner"}
+]

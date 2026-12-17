@@ -1,0 +1,3 @@
+[
+  {"rule": "sql-injection", "file": "users.ts", "line": 6, "sev": "H", "by": "scanner"}
+]

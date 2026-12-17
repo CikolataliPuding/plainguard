@@ -1,0 +1,3 @@
+[
+  {"rule": "code-injection", "file": "calculator.js", "line": 5, "sev": "H", "by": "scanner"}
+]

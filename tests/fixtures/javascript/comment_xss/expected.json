@@ -1,0 +1,3 @@
+[
+  {"rule": "xss", "file": "comments.js", "line": 7, "sev": "H", "by": "scanner"}
+]

@@ -1,0 +1,3 @@
+[
+  {"rule": "tls-verify-disabled", "file": "client.ts", "line": 3, "sev": "H", "by": "scanner"}
+]

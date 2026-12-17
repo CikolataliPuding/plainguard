@@ -1,0 +1,4 @@
+[
+  {"rule": "path-traversal", "file": "server.js", "line": 7, "sev": "H", "by": "review"},
+  {"rule": "open-redirect", "file": "server.js", "line": 11, "sev": "M", "by": "review"}
+]

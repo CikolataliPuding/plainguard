@@ -35,3 +35,4 @@ jobs:
         env:
           REQUIRE_TOOLS: ${{ matrix.tools && '1' || '' }}
       - run: python tools/sync_shared.py --check
+      - run: python tools/token_report.py --check

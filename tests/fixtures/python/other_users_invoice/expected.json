@@ -1,0 +1,3 @@
+[
+  {"rule": "missing-ownership-check", "file": "main.py", "line": 11, "sev": "H", "by": "review"}
+]

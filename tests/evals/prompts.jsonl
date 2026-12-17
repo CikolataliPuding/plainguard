@@ -1,0 +1,34 @@
+{"skill": "guard-web", "trigger": true, "prompt": "Is my website safe?"}
+{"skill": "guard-web", "trigger": true, "prompt": "Check this React app for security problems before I deploy"}
+{"skill": "guard-web", "trigger": true, "prompt": "Do a security review of my Express API"}
+{"skill": "guard-web", "trigger": true, "prompt": "Can someone hack my Next.js site?"}
+{"skill": "guard-web", "trigger": true, "prompt": "Look for XSS in the frontend"}
+{"skill": "guard-web", "trigger": true, "prompt": "Are there any leaked keys in this TypeScript project?"}
+{"skill": "guard-web", "trigger": true, "prompt": "Sitem güvenli mi, basitçe anlat"}
+{"skill": "guard-web", "trigger": true, "prompt": "Node sunucumdaki değişiklikleri güvenlik açısından kontrol et"}
+{"skill": "guard-web", "trigger": true, "prompt": "¿Es segura mi aplicación de Vue?"}
+{"skill": "guard-web", "trigger": true, "prompt": "I changed the login page in Svelte, is it still secure?"}
+{"skill": "guard-web", "trigger": true, "prompt": "Full security audit of this Angular project"}
+{"skill": "guard-web", "trigger": false, "prompt": "Is my Django API secure?"}
+{"skill": "guard-web", "trigger": false, "prompt": "Rename this React component"}
+{"skill": "guard-web", "trigger": false, "prompt": "Why is my Next.js build failing?"}
+{"skill": "guard-web", "trigger": false, "prompt": "Make this Express code cleaner"}
+{"skill": "guard-web", "trigger": false, "prompt": "Check my Flutter app for security issues"}
+{"skill": "guard-web", "trigger": false, "prompt": "Flask uygulamamdaki SQL sorgusu güvenli mi?"}
+{"skill": "guard-backend", "trigger": true, "prompt": "Is my Django API secure?"}
+{"skill": "guard-backend", "trigger": true, "prompt": "Security check on my Flask app"}
+{"skill": "guard-backend", "trigger": true, "prompt": "Review this FastAPI endpoint before deploy"}
+{"skill": "guard-backend", "trigger": true, "prompt": "Can someone read another user's data through this Python API?"}
+{"skill": "guard-backend", "trigger": true, "prompt": "Check my Python script for SQL injection"}
+{"skill": "guard-backend", "trigger": true, "prompt": "Flask uygulamamdaki SQL sorgusu güvenli mi?"}
+{"skill": "guard-backend", "trigger": true, "prompt": "Python API'm güvenli mi, basitçe anlat"}
+{"skill": "guard-backend", "trigger": true, "prompt": "Are the passwords in my Django project stored safely?"}
+{"skill": "guard-backend", "trigger": true, "prompt": "Ist meine FastAPI-Anwendung sicher?"}
+{"skill": "guard-backend", "trigger": true, "prompt": "Full security audit of this Celery worker"}
+{"skill": "guard-backend", "trigger": true, "prompt": "Did my last changes to the Python login code open any holes?"}
+{"skill": "guard-backend", "trigger": false, "prompt": "Is my website safe? It is plain HTML and JavaScript"}
+{"skill": "guard-backend", "trigger": false, "prompt": "Do a security review of my Express API"}
+{"skill": "guard-backend", "trigger": false, "prompt": "Write a Flask route that returns the time"}
+{"skill": "guard-backend", "trigger": false, "prompt": "Why is my Django migration failing?"}
+{"skill": "guard-backend", "trigger": false, "prompt": "Make this Python module easier to read"}
+{"skill": "guard-backend", "trigger": false, "prompt": "Check my Swift app for security issues"}

@@ -1,0 +1,3 @@
+[
+  {"rule": "sql-injection", "file": "app.py", "line": 12, "sev": "H", "by": "scanner"}
+]

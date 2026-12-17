@@ -16,6 +16,7 @@ import scanners
 
 CONFIG = ".plainguard.json"
 DEFAULT_MAX = {"diff": 15, "full": 30}
+MAX_LISTED = 20
 
 
 def load_config(root: Path) -> Dict[str, Any]:
@@ -59,6 +60,21 @@ def config_report(cfg: Dict[str, Any], default_max: int) -> Dict[str, Any]:
     return out
 
 
+def describe_scope(files: Dict[str, diffscope.Lines]) -> Dict[str, str]:
+    """List what is in scope, so the reader can also review files without findings."""
+    out = {}
+    for name in list(files)[:MAX_LISTED]:
+        ranges = files[name]
+        if ranges is None:
+            out[name] = "all"
+            continue
+        parts = [str(a) if a == b else f"{a}-{b}" for a, b in ranges]
+        out[name] = ",".join(parts[:6] + (["..."] if len(parts) > 6 else []))
+    if len(files) > MAX_LISTED:
+        out["..."] = f"{len(files) - MAX_LISTED} more"
+    return out
+
+
 def scan(root: Path, mode: str = "diff", limit: Optional[int] = None,
          langs: Optional[List[str]] = None) -> Dict[str, Any]:
     cfg = load_config(root)
@@ -86,6 +102,7 @@ def scan(root: Path, mode: str = "diff", limit: Optional[int] = None,
     if scope.base:
         result["base"] = scope.base
     result["langs"] = detect.languages(files)
+    result["scope"] = describe_scope(files)
     result["frameworks"] = detect.frameworks(root)
     result["tools"] = {"ran": tools.ran + ["builtin"], "missing": tools.missing,
                        "skipped": tools.skipped}

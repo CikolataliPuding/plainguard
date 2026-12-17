@@ -1,0 +1,4 @@
+[
+  {"rule": "xss", "file": "widget.js", "line": 2, "sev": "H", "by": "scanner"},
+  {"rule": "missing-origin-check", "file": "widget.js", "line": 1, "sev": "H", "by": "review"}
+]

@@ -1,0 +1,4 @@
+[
+  {"rule": "weak-hash", "file": "login.js", "line": 4, "sev": "H", "by": "scanner"},
+  {"rule": "sql-injection", "file": "login.js", "line": 5, "sev": "H", "by": "scanner"}
+]
